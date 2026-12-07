@@ -1,16 +1,15 @@
-// define default config, but allow overrides from ENV vars
+// Database settings come from environment variables (set in the ECS task definition).
+// No credentials are stored in this repository.
 let config = {
-  APP_DB_HOST: "supplierdb.chm0k8aqmwc0.us-east-1.rds.amazonaws.com",
-  APP_DB_USER: "nodeapp",
-  APP_DB_PASSWORD: "coffee",
-  APP_DB_NAME: "COFFEE"
+  APP_DB_HOST: process.env.APP_DB_HOST,
+  APP_DB_USER: process.env.APP_DB_USER,
+  APP_DB_PASSWORD: process.env.APP_DB_PASSWORD,
+  APP_DB_NAME: process.env.APP_DB_NAME || "COFFEE"
 }
 
 Object.keys(config).forEach(key => {
-  if(process.env[key] === undefined){
-    console.log(`[NOTICE] Value for key '${key}' not found in ENV, using default value.  See app/config/config.js`)
-  } else {
-    config[key] = process.env[key]
+  if (config[key] === undefined) {
+    console.log(`[WARNING] Environment variable '${key}' is not set. See README "Configuration".`)
   }
 });
 
